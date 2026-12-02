@@ -18,7 +18,7 @@ async function send(mailOptions) {
       message: "Não foi possível enviar o e-mail.",
       action: "Verifique se o serviço de e-mail está disponível.",
       cause: error,
-      context: mailOptions
+      context: mailOptions,
     });
   }
 }
