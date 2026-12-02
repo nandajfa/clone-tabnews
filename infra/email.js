@@ -8,7 +8,9 @@ const transporter = nodemailer.createTransport({
     user: process.env.EMAIL_SMTP_USER,
     pass: process.env.EMAIL_SMTP_PASSWORD,
   },
-  secure: process.env.NODE_ENV === "production" ? true : false,
+  // TLS implícito só na 465. Nas demais portas (587, 1025) o nodemailer
+  // faz STARTTLS automaticamente quando o servidor suporta.
+  secure: Number(process.env.EMAIL_SMTP_PORT) === 465,
 });
 async function send(mailOptions) {
   try {
