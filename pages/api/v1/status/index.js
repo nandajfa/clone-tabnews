@@ -43,5 +43,5 @@ async function getHandler(request, response) {
     "read:status",
     statusObject,
   );
-  response.status(200).json(secureOutputValues);
+  return response.status(200).json(secureOutputValues);
 }
