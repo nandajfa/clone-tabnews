@@ -152,13 +152,13 @@ describe("POST /api/v1/sessions", () => {
       expect(parsedSetCookies.session_id).toEqual({
         name: "session_id",
         value: responseBody.token,
-        maxAge: session.EXPIRATION_IN_MILISECONDS / 1000,
+        maxAge: session.EXPIRATION_IN_MILLISECONDS / 1000,
         httpOnly: true,
         path: "/",
         sameSite: "Lax",
       });
       // console.log(expiresAt - createdAt)
-      // console.log(session.EXPIRATION_IN_MILISECONDS)
+      // console.log(session.EXPIRATION_IN_MILLISECONDS)
     });
   });
 });
