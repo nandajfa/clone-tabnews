@@ -5,10 +5,9 @@ import activation from "models/activation";
 import authorization from "models/authorization.js";
 
 export default createRouter()
-
-.use(controller.injectAnonymousOrUser)
-.post(controller.canRequest("create:user"), postHandler)
-.handler(controller.errorHandlers)
+  .use(controller.injectAnonymousOrUser)
+  .post(controller.canRequest("create:user"), postHandler)
+  .handler(controller.errorHandlers);
 
 async function postHandler(request, response) {
   const userTryingToPost = request.context.user;

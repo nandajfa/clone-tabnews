@@ -5,11 +5,10 @@ import authorization from "models/authorization.js";
 import { ForbiddenError } from "infra/errors.js";
 
 export default createRouter()
-
-.use(controller.injectAnonymousOrUser)
-.get(getHandler)
-.patch(controller.canRequest("update:user"), patchHandler)
-.handler(controller.errorHandlers)
+  .use(controller.injectAnonymousOrUser)
+  .get(getHandler)
+  .patch(controller.canRequest("update:user"), patchHandler)
+  .handler(controller.errorHandlers);
 
 async function getHandler(request, response) {
   const userTryingToGet = request.context.user;

@@ -6,10 +6,10 @@ import session from "models/session.js";
 import { ForbiddenError } from "infra/errors";
 
 export default createRouter()
-.use(controller.injectAnonymousOrUser)
-.post(controller.canRequest("create:session"), postHandler)
-.delete(deleteHandler)
-.handler(controller.errorHandlers)
+  .use(controller.injectAnonymousOrUser)
+  .post(controller.canRequest("create:session"), postHandler)
+  .delete(deleteHandler)
+  .handler(controller.errorHandlers);
 
 async function postHandler(request, response) {
   const userInputValues = request.body;

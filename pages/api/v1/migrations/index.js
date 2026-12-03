@@ -4,10 +4,10 @@ import migrator from "models/migrator";
 import authorization from "models/authorization.js";
 
 export default createRouter()
-.use(controller.injectAnonymousOrUser)
-.get(controller.canRequest("read:migration"), getHandler)
-.post(controller.canRequest("create:migration"), postHandler)
-.handler(controller.errorHandlers);
+  .use(controller.injectAnonymousOrUser)
+  .get(controller.canRequest("read:migration"), getHandler)
+  .post(controller.canRequest("create:migration"), postHandler)
+  .handler(controller.errorHandlers);
 
 async function getHandler(request, response) {
   const userTryingToGet = request.context.user;
