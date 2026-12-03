@@ -143,6 +143,7 @@ describe("POST /api/v1/sessions", () => {
         maxAge: session.EXPIRATION_IN_MILISECONDS / 1000,
         httpOnly: true,
         path: "/",
+        sameSite: "Lax",
       });
       // console.log(expiresAt - createdAt)
       // console.log(session.EXPIRATION_IN_MILISECONDS)

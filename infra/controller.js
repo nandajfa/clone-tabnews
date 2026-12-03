@@ -42,6 +42,7 @@ function setSessionCookie(sessionToken, response) {
   const setCookie = cookie.serialize("session_id", sessionToken, {
     path: "/",
     maxAge: session.EXPIRATION_IN_MILISECONDS / 1000,
+    sameSite: "Lax",
     secure: process.env.NODE_ENV === "production",
     httpOnly: true,
   });

@@ -87,6 +87,7 @@ describe("GET /api/v1/user", () => {
         maxAge: session.EXPIRATION_IN_MILISECONDS / 1000,
         httpOnly: true,
         path: "/",
+        sameSite: "Lax",
       });
     });
 
@@ -149,6 +150,7 @@ describe("GET /api/v1/user", () => {
         maxAge: session.EXPIRATION_IN_MILISECONDS / 1000,
         httpOnly: true,
         path: "/",
+        sameSite: "Lax",
       });
     });
 
