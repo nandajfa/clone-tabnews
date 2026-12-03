@@ -2,7 +2,7 @@
 
 Implementação do TabNews para o curso.dev
 
-### Deploy
+## Deploy
 
 Status: https://craftnews.com.br/status
 Api migrations: https://craftnews.com.br/api/v1/migrations

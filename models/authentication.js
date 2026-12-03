@@ -2,7 +2,7 @@ import user from "models/user.js";
 import password from "models/password";
 import { NotFoundError, UnauthorizedError } from "infra/errors.js";
 
-async function getAuthenticatedUser(provideEmail, providePassword) {
+async function getUser(provideEmail, providePassword) {
   try {
     const storedUser = await findUserByEmail(provideEmail);
     await validatePassword(providePassword, storedUser.password);
@@ -51,7 +51,7 @@ async function getAuthenticatedUser(provideEmail, providePassword) {
 }
 
 const authentication = {
-  getAuthenticatedUser,
+  getUser,
 };
 
 export default authentication;
